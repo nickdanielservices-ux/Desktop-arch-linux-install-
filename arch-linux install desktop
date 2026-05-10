@@ -1,0 +1,56 @@
+Arch install
+
+lsblk 
+check drives
+
+ping google.com 
+verify for internet 
+
+cfdisk /dev/vda 
+
+1g partition 
+4g partition 
+rest of partition 
+
+mkfs.ext4 /dev/vda3 
+
+mkfs.fat -F 32 /dev/vda1 
+
+mkswap /dev/vda2 
+
+mount /dev/vda3 /mnt 
+mkdir -p /mnt/boot/efi 
+mount /dev/vda1 /mnt/boot/efi
+swapon /dev/vda2
+lsblk 
+check mount verify
+
+pacstrap /mnt base linux linux-firmware sof-firmware 
+base-devel grub efibootmgr networkmanager vim fastfetch
+
+genfstab /mnt 
+genfstab -U /mnt >> /mnt/etc/fstab 
+
+arch-chroot /mnt 
+echo 'arch-btw' >> /etc/hostname 
+useradd -m -G wheel -s /bin/bash test
+passwd test
+passwd 
+EDITOR=vim visudo 
+systemctl enable networkmanager
+grub-install /dev/vda 
+grub-mkconfig -o /boot/grub/grub.cfg 
+exit 
+umount -a 
+---------------------------------------------------------------------------------
+base install arch linux nicks configs 
+
+
+-----------------------------------------------
+
+sudo pacman -S cinnamon lightdm lightdm-gtk-greeter xorg 
+sudo pacman -S alacritty firefox
+systemctl enable --now lightdm 
+then passwd to login 
+
+
